@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journeys · Helios</title>
+<meta name="description" content="Asher Greer's published Unrulr journeys for the Helios capstone, sprint by sprint.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+  .head h2 { font-size: var(--text-2xl); text-transform: uppercase; letter-spacing: var(--tracking-display); }
+  .head .line { color: var(--color-scale); font-size: var(--text-md); line-height: 1.45; max-width: 46ch; }
+  .mo { padding: 0; gap: 0; }
+  .mo .pic { aspect-ratio: 16 / 10; background: var(--color-panel); border-bottom: var(--border-hair); overflow: hidden; }
+  .mo .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* a wide moment keeps its neighbours' picture height, so a row never stretches into empty plate */
+  .mo.w2 .pic, .mo.w3 .pic, .mo.full .pic { aspect-ratio: auto; height: 11rem; }
+  .mo.w2 .pic img, .mo.w3 .pic img, .mo.full .pic img { object-fit: contain; object-position: center; background: var(--color-face); }
+  .mo .body { padding: var(--space-4); display: grid; gap: var(--space-2); }
+  .mo h3 { font: var(--weight-semibold) var(--text-md)/1.25 var(--font-text); }
+  .mo .d { font: var(--text-sm)/1.2 var(--font-mono); color: var(--color-text-3); }
+  .more-pics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .more-pics img { width: calc((100% - 2 * var(--space-2)) / 3); border-radius: var(--radius-plate); border: var(--border-hair); }
+</style>
+</head>
+<body data-page="journeys">
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>The build, one moment at a time.</h1>
+    <p class="lede">What I posted to Unrulr each sprint. Tap a moment for the details.</p>
+  </div>
+</section>
+
+<div id="journeys"></div>
+
+</main>
+<script>
+const J = [
+  {
+    id: 'sprint-4', line: "Pre-training finished, and I built and checked the data to teach Helios to talk.", title: 'Sprint 4', dates: 'Oct 12 – Oct 23, 2026', pre: 's4',
+    story: [
+      "I started the sprint on my case design's speaker. My acoustic model suggested that a dead-end pocket would cancel out the clear part of voices, so I redesigned it as a horn-shaped channel that widens toward the grille, which the model predicts should make speech noticeably louder. Before printing anything, I ran tests on the design. They flagged bolt posts that weren't attached to the case and a risk of the case tipping, so I changed the design to address both. The real test comes once it's printed.",
+      "Next I built the data to teach Helios to talk: tens of thousands of conversations, rewritten in Helios's own voice by a free AI model on my Mac. Automatic checks threw out the ones with wrong or made-up answers, and a hand check of a random sample found most of the rest solid.",
+      "At the end of the sprint, Helios finished pre-training after more than two months. I exported the model, confirmed it still writes coherent text, and backed it up to a separate drive."
+    ],
+    moments: [
+      { t: 'A channel, not an echo chamber', d: 'Oct 13', img: ['1_horn_design', '1b_horn_sound_model'], tags: 'research, engineering design, acoustics, CAD', pts: [
+        'Diagnosed the old speaker duct with an acoustic model: a dead-end pocket caused a 13.5 dB dip near 7 kHz, where speech gets its clarity',
+        'Researched how horn loudspeakers work (flare shape, mouth size)',
+        'Redesigned the chin as a short horn that widens the whole way, from 364 mm² at the throat to 1,430 mm² at the grille',
+        'Used a 45° reflector and 45° walls, so it prints with no supports',
+        'Made the grille 61% open with 1.2 mm deep slots',
+        'Modelled result (not yet tested on a print): about 6 dB louder than the bare speaker across the speech range, with no deep dips',
+        "Switched the back cover to brass heat-set inserts, sized from CNC Kitchen's specs"] },
+      { t: 'Reviewing my own design like an engineer', d: 'Oct 13', img: ['2_design_review'], tags: 'testing, quality assurance, problem solving', pts: [
+        'Wrote 88 tests, each with a pass mark set before running it, checked against the real files Fusion exported',
+        "Caught a critical bug: the four bolt posts weren't attached to the case and had no insert holes. Fixed in the design before printing",
+        'Fixed tipping in the model: from 1.47 N to 1.83 N of finger pressure, by moving the rear feet and adding 40 g of tungsten putty',
+        'Redid the heat estimate with published Raspberry Pi data. Result: a heatsink is now required',
+        "Found the speaker's 10 cm lead was too short for its route and added a 200 mm extension",
+        'Wrote the full design review report'] },
+      { t: 'Teaching Helios to talk, for free', d: 'Oct 16', img: ['3_dataset_mix'], tags: 'AI, data engineering, resourcefulness', pts: [
+        "Chose the conversation format the big AI companies use (ChatML), so text from a web page can't fake a turn",
+        'Built a dataset pipeline from four human-written datasets: SQuAD 2.0, CoQA, OpenAssistant and Dolly',
+        "Had a free open-source model on my own Mac rewrite every answer into Helios's voice: warm, calm, one to three spoken sentences",
+        'Produced 42,052 conversations in about two and a half days, unattended, at no cost',
+        "Wrote Helios's voice guide and the facts sheet it uses to describe itself",
+        "Designed it so new features like timers won't need retraining"] },
+      { t: 'Checking the data, not just making it', d: 'Oct 19 – 20', img: ['4_quality_checks'], tags: 'data quality, critical thinking, AI ethics', pts: [
+        "Ran automatic checks on all 44,209 conversations: the answer must contain the real fact, and refuse only when the answer truly isn't there",
+        'Threw out the 2,157 that failed (5%)',
+        'A hand check of 40 random conversations found 35 good',
+        'Found the weak spot: general questions with no search behind them',
+        'Caught and fixed two problems early: a third of the answers repeating one sentence, and the model inventing facts like "It is 8:15 PM"'] },
+      { t: 'Pre-training reaches the finish line', d: 'Oct 23', img: ['5_pretraining_loss'], tags: 'machine learning, persistence, milestone', pts: [
+        'Finished pre-training Helios: 58,366 steps and 15.3 billion tokens over 66 days, on one NVIDIA DGX Spark',
+        'Validation loss fell from 2.64 to 1.39',
+        'Exported the 8.28-billion-parameter weights to a 16.6 GB file, and verified it: all 1,034 tensors match, and it writes coherent text',
+        'Backed up the weights and the final checkpoint to an external drive, with every file checked against its checksum',
+        'Stopped the training service so it no longer restarts after a reboot'] },
+    ],
+    summary: "This sprint's job was to get fine-tuning ready before pre-training ended, and that's where it landed. Pre-training finished on Oct 23 after 66 days, and the weights are exported, verified and backed up off the Spark. I also designed, built and checked a 42,052-conversation dataset that teaches Helios to answer in one consistent voice. It cost nothing and ran on my own computer. I redesigned the enclosure around a researched sound horn, then reviewed my own design with 88 tests and caught a bug that would have ruined the print. Not everything landed. The fine-tuning script I committed to isn't written yet, and the case isn't printed, because the review sent the design back for fixes first. Both carry into Sprint 5. The biggest change was how I work: I now keep the whole project in one organized notebook, with a task list and a daily log, and push to GitHub as I go. The lesson I'm taking forward: checking work honestly, both the data and the design, saved me from two expensive mistakes."
+  },
+  {
+    id: 'report-card', line: "My first benchmarks: Helios beat two well-known models on science and facts.", title: "Helios's first report card", dates: 'Weekend of Oct 24, 2026', pre: 'w',
+    story: ["With pre-training done, I spent the weekend finding out what Helios actually learned. I tested it on standard benchmarks against two well-known models of similar size. It beat both on science questions and fact recall, but fell behind on stories and everyday situations, which makes sense, since its training text was mostly educational pages and no books. I also mapped what each of its experts specializes in, made it write several times faster, and rebuilt my case design in Fusion for the first time since the redesign, though the case still hasn't been printed."],
+    moments: [
+      { t: 'The first report card', d: 'Oct 24', img: ['report_card', 'speed', 'expert_map', 'case_design', 'case_render_Fusion'], tags: 'AI evaluation, machine learning, research, CAD', pts: [
+        'Ran Helios\'s first full evaluation: standard benchmarks plus my own fact and multiple-choice questions',
+        'Compared it head-to-head with GPT-2 XL and Pythia-1.4B using the same questions and scoring. Helios led on science and facts, and trailed on stories and everyday scenes',
+        "Checked the training data for copies of the test questions, and confirmed the science scores weren't memorized",
+        'Scored two earlier checkpoints and found more pre-training would add little, so the next step is fine-tuning',
+        "Mapped what all of Helios's experts specialize in (Python code, science, fiction, names of places and institutions), and tested them by switching single experts off",
+        'Added a KV cache, so Helios writes about 4 to 15 times faster with the same output',
+        'Connected Claude to Fusion and rebuilt the case design there for the first time since Oct 13. Every design check passes in the model',
+        "Made the base deeper so it shouldn't tip, instead of adding weights, and gave the case rounder, Echo Show-style corners"] },
+    ]
+  },
+  {
+    id: 'sprint-5', line: "Helios learned to answer, in its own voice.", title: 'Sprint 5', dates: 'Oct 26 – Nov 6, 2026', pre: 's5',
+    story: [
+      "I started the sprint by getting the software ready for a model that can answer. I built a command layer, so features like timers live in code and don't need retraining, and taught the training data to read the lines that layer writes. On the device, I made the Pi start Helios by itself and wrote support for a new mic and speaker board.",
+      "The middle of the sprint was the fine-tuning script, which I wrote from scratch. A small trial caught a bug where Helios never stopped talking, and once I fixed it, the full run on the Spark took just over three hours. I built a model server and a chat program so I could actually talk to it.",
+      "Talking to it showed me bad habits the loss numbers didn't. I traced them back to the data, wrote a patch that fixed most of them, and wrote a second patch for what was left. At Formal Review #2, the model that once called itself \"Frank\" said \"I'm Helios\", in under a second."
+    ],
+    moments: [
+      { t: 'New features without retraining', d: 'Oct 30', img: ['1a_actions_code', '1b_actions_tests', '1c_timer_answers'], tags: 'software design, planning ahead, testing', pts: [
+        'Built a command layer (helios/actions.py): code does tasks like timers, and the model only says what happened',
+        'Adding a feature is one function in code. Its name joins the "abilities:" line, so "What can you do?" stays true without retraining',
+        'Put every server prompt into the same chat format Helios is trained on',
+        'Added 1,000 training conversations that teach Helios to read "action:" lines and 750 that teach it the "abilities:" line, using made-up features so it learns the idea, not one feature',
+        "Wrote 7 tests for the command layer, and a guide to which changes need retraining and which don't"] },
+      { t: 'Device software that starts itself', d: 'Oct 30 – Nov 3', img: ['2a_phone_mic', '2b_autostart_code', '2c_respeaker_code'], tags: 'embedded software, debugging, problem solving', pts: [
+        'Made the Pi start Helios by itself: power it on and the server, screen and voice all start, with no clicks',
+        "Bluetooth mics recorded only silence on the Pi 4, so I wrote a way for a phone's browser to stream its mic to the Pi instead",
+        "Added support for the ReSpeaker board as the mic and speaker. The code finds it by name each time, so it works whenever it's plugged in, with no restart",
+        'Helios answered a typed question out loud through the board'] },
+      { t: 'Writing my own fine-tuning script', d: 'Nov 3', img: ['3a_sft_masking_code', '3c_sft_tests', '3d_trial1_never_stops', '3e_trial2_fixed', '3f_full_run'], tags: 'machine learning, programming, debugging, milestone', pts: [
+        'Wrote my own fine-tuning script from scratch, with 6 tests that pass on my Mac and the Spark',
+        "It learns only from Helios's answers, batches conversations of similar length, adds two new chat tokens, and can resume if stopped",
+        'It tests itself every 50 steps, keeps the best weights, and stops once it stops improving',
+        'Caught a bug in a small trial first: Helios never ended an answer. The two new tokens were learning too slowly, so I gave them their own learning rate. Answers that end correctly went from 0% to 99%',
+        'Ran the full fine-tune on the DGX Spark: 3 h 17 min on 46,568 conversations. Test loss fell from 3.09 to 1.13',
+        'It kept what it knew: benchmark scores stayed within about a point of the base model'] },
+      { t: 'Letting Helios talk', d: 'Nov 3', img: ['4a_before_frank', '4b_after_chat'], tags: 'software engineering, AI, testing', pts: [
+        "Added a repetition penalty and stop tokens to Helios's generation code, with tests",
+        'Built a model server, so the device and other programs can ask Helios a question and get an answer back',
+        'Built a terminal chat program that remembers the conversation and trims the oldest turns when it fills up',
+        '"Hello, who are you?" went from "I\'m Frank." to "I\'m Helios, an AI voice assistant built by Asher Greer at Dawson School."',
+        'The capital of Australia went from "Sydney." to Canberra, in 0.3 to 0.6 seconds per answer'] },
+      { t: 'Finding its bad habits, then patching them', d: 'Nov 3 – 4', img: ['5a_chat_check', '5b_patch_checks_code', '5c_patch_run'], tags: 'AI, testing, data analysis, critical thinking', pts: [
+        'Chatted with the first fine-tune and found habits: refusing jokes and poems, bringing up its "body", claiming abilities it doesn\'t have, and making up missing facts',
+        'Traced each habit back to the training data and counted it, like 290 answers that mentioned having no body',
+        'Wrote a patch script that builds about 3,000 new conversations aimed at each habit, with code checks that reject bad answers',
+        'Wrote a fixed 13-conversation test to compare versions side by side',
+        'Patch 1 fixed most habits, and all three benchmark scores went up a little'] },
+      { t: 'Patch 2, aimed at what patch 1 missed', d: 'Nov 4 – 5', img: ['6a_patch2_code', '6b_git_log'], tags: 'iteration, programming, data quality', pts: [
+        'Used the side-by-side test to list what patch 1 still got wrong',
+        'Wrote the patch 2 script: about 2,350 new conversations, one set per leftover habit (greetings, names, "another one", clarifying after "huh?", and follow-ups the text can\'t answer)',
+        'Added a check in code that rejects any new answer that repeats a phrase or list item, and dropped old conversations that do',
+        'Ran the side-by-side test against the live model server, not just saved files'] },
+    ],
+    summary: "This sprint's job was to turn Helios from a model that only continues text into one that answers, and that landed. I wrote my own fine-tuning script with tests, caught a bug in a small trial before the real run, and fine-tuned Helios on 46,568 conversations. It now answers in its own voice in under a second, and it kept what it knew. I built the software around it too: a command layer so new features don't need retraining, a model server and a chat program. Chatting with it showed bad habits, so I traced them to the data and wrote a patch that fixed most of them. A second patch is written for the rest. Not everything landed. Of the six things I committed to, I finished two and a half. These carry into Sprint 6. The lesson I'm taking forward: talking to the model taught me more than its loss numbers did."
+  },
+  {
+    id: 'sprint-6', line: "Helios moved into the device and started holding conversations.", title: 'Sprint 6', dates: 'Nov 9 – Nov 20, 2026', pre: 's6',
+    story: [
+      "Sprint 6 had one main job: put the model I trained into the device. On Nov 11 the Pi started asking Helios on the Spark, and a spoken question got an answer Helios wrote. The next day it learned to hold a conversation: it keeps listening after it answers, and remembers what we were talking about.",
+      "Then I changed the goal. Instead of a speaker you give commands to, I wanted something closer to a person: it remembers me, speaks up when a reminder is due, and briefs me in the morning. I also added music, videos, photos and alarms, all in code, with no retraining.",
+      "Talking to it showed one more bad habit: patch 2 padded its answers with offers. I measured the data, found my own rule caused it, and built patch 3 to fix it. Alongside all of this, the case went from v4 to v7.4.4, and I printed three of them."
+    ],
+    moments: [
+      { t: 'Three prints, each fixing the last', d: 'Nov 10 – 16', img: ['1a_case_v744', '1b_case_exploded'], tags: 'CAD, engineering design, iteration, 3D printing', pts: [
+        'Restarted from the case I had already printed (v1.1), so each new version fixed something a real print showed',
+        'v4: every part held by screws: a clamp bar over the speaker, two posts for the mic board at its real holes, and clips for the cords',
+        'v5 and v6: grew the case so every cord has 2 cm straight out of its plug before it bends',
+        'v7: holds the screen at its real size, with the sun printed into the shell in a second color',
+        'v7.4.4: HELIOS across the front in Copperplate, every heat-set insert hole sized for the inserts I have, and a map of where each one goes',
+        'Printed three cases this sprint'] },
+      { t: 'Helios answers on the box', d: 'Nov 11', img: ['2a_answer', '2b_thinking'], tags: 'embedded software, networking, debugging, milestone', pts: [
+        'Pointed the Pi at the model server on the Spark, so a spoken question gets an answer the model I trained wrote, not a passage read back from a search',
+        'Small talk skips the web search, and searches pick better Wikipedia articles',
+        "Found why some questions came back empty: the Pi heard its own wake chime, about five times louder than my voice, which ended the recording before I spoke. Muting the chime's audio fixed it",
+        'Taught it to say its own name the way I do: HEE-lee-ohs, not HEL-ee-ohz',
+        "Got it working on the school network too, after a meeting with the school's admin about Tailscale"] },
+      { t: 'A conversation, not a command', d: 'Nov 12', img: ['3a_listening', '3b_keep_talking'], tags: 'voice interfaces, user experience, software design', pts: [
+        "After it answers, Helios listens for 8 more seconds, so a follow-up needs no \"Hey Helios\". \"That's all\" or \"thanks\" ends it quietly",
+        "Each question carries the last six turns, so \"where was he born?\" knows who \"he\" is",
+        'Timers and a stopwatch, written in code with no retraining, shown as counters on the screen',
+        "Two new voices, Kokoro's Heart and Michael, running on the Spark, with the Pi's own voice as the fallback when the Spark is away",
+        "Moved speech recognition for questions to a bigger model on the Spark, because it didn't fit on the Pi",
+        'A switch between three models (Helios, Thinking and Long memory), on the screen or by asking'] },
+      { t: 'Patch 2, and two experiments', d: 'Nov 12', img: ['4a_patch2_run', '4b_long_think', '4c_think', '4d_filler'], tags: 'machine learning, experiments, evaluation', pts: [
+        'Ran patch 2: answers of 3 to 5 sentences, plus a safety set. Its test scores stayed within a point of patch 1 (HellaSwag 47.0, ARC-Easy 65.0, ARC-Challenge 40.6)',
+        "Long memory: a fine-tune that reads 8,192 tokens, twice the old limit. It recalled 21 of 21 long conversations that patch 2 couldn't follow",
+        'Thinking: a fine-tune that works a problem out step by step before answering. It got 19 of 124 word problems right, against 9 for patch 2: better, still low',
+        "Found the catch: 11 of 36 of patch 2's test answers ended with filler like \"Just tell me what you need and I'll get it for you\""] },
+      { t: 'Less like Alexa, more like a person', d: 'Nov 15 – 17', img: ['5a_memory_test', '5b_arithmetic_test', '5c_tests_pass'], tags: 'AI, product design, testing', pts: [
+        'Changed the goal: not a speaker you give commands to, but something you talk with, that knows you and speaks up',
+        "Memory: \"My favorite color is yellow.\" Later, \"What do you know about me?\" reads it back",
+        "Reminders said when they're due, a greeting by name, and a heads-up when a job on the Spark finishes",
+        "\"Good morning\": the weather and two headlines, built in code so nothing is made up",
+        "Asked it ten questions out loud and fixed what broke: math worked out in code (\"15 times 12 is 180.\"), the weather read as the forecast wrote it, and half-heard words answered with \"Sorry, I didn't catch that\""] },
+      { t: 'Music, videos, photos and alarms', d: 'Nov 18', img: ['6a_music_radio', '6b_alarm', '6c_photo_card'], tags: 'embedded software, audio, problem solving', pts: [
+        "\"Play some jazz\": free radio or a YouTube song, with a visualizer measured from the music itself in 12 bands",
+        'Videos full screen, paused when I ask a question, and pictures from Wikipedia or Openverse on an answer card',
+        'Alarms that repeat, wake me to music and snooze, kept across restarts, with a new, louder sound',
+        "Trained a small \"Hey Helios\" model on the Spark from 4,632 made-up voice clips (98.7% of held-out wakes caught), so music wouldn't keep waking the slower check. Live it missed real wakes, so it's off for now",
+        'The Pi froze twice: Helios needs about 1.3 GB and the Pi has 905 MB. I shrank speech recognition from 291 to 194 MB with the same output'] },
+      { t: 'Patch 3: teaching Helios to talk like a person', d: 'Nov 18 – 20', img: ['7a_audit', '7b_character', '7c_patch3_run'], tags: 'data quality, AI, critical thinking', pts: [
+        "Measured the training data: 47.7% of patch 2's answers end with an offer, against 0.9% in the first fine-tune. The cause was my own rule that every answer be 3 to 5 sentences",
+        'Wrote a character sheet: react first, sometimes ask back, have opinions, fit the length to the moment',
+        'A large model on the Spark wrote 4,000 new conversations across eleven kinds of talk in about 24 hours. Code checks and a judge model threw out 7,334 more',
+        'Graded a sample myself: about 9.4 of 10',
+        'Fine-tuned from patch 1 with 45,337 cleaned older conversations. All three test scores went up (HellaSwag 47.2, ARC-Easy 66.2, ARC-Challenge 40.5), and none of its new training answers end with an offer'] },
+      { t: 'A website for the project', d: 'Nov 10 – 12', img: ['8a_portfolio_home', '8b_3d_tour'], tags: 'web design, 3D, communication', pts: [
+        'Built a 3D tour of Helios in three.js from the real case model in Fusion: as you scroll, the case turns, comes apart and shows each part',
+        'Twelve chapters set on a desk at sunset: the case, its design versions, the tipping test, the trip to the Spark and the model inside it',
+        'Put it online with GitHub Pages, in its own public repo, so the Helios code stays private',
+        'Built my portfolio around it: home, proposal, Gantt chart, Unrulr journeys, reflections and research, all from my own notes and data',
+        'Checked every page at computer and phone width',
+        'Still to do: put the final case into the 3D tour and finish the pages'] },
+    ],
+    summary: "This sprint's job was to put the model I trained into the device, and that landed on Nov 11. Since then the box answers out loud in Helios's own words, holds a conversation without the wake word, and remembers things about me. I finished five and a half of my six commitments: the device, patch 2, the 50 demo questions, follow-up questions and three case prints. The website is started but not finished, so it carries into Sprint 7. I also did work I didn't plan: patch 3, memory and reminders, alarms, music and video, and two new voices. Not everything is solved. The Pi has less memory than Helios needs and froze twice, and patch 3, though it scores higher, sometimes invents things we never talked about, so patch 2 still answers on the box. The lesson I'm taking forward: a rule I write for the training data becomes a habit in the model."
+  },
+  {
+    id: 'sprint-7', title: 'Sprint 7', dates: 'Nov 30 – Dec 11, 2026', pre: 's7', todo: true,
+    line: '', story: [], moments: [],
+  },
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const lastSpan = n => ({ 3: ' w2', 6: ' w3', 9: ' full' })[(12 - (6 + 3 * n) % 12) % 12] || '';
+const short = id => ({ 'sprint-4': 'Sprint 4', 'report-card': 'Oct 24', 'sprint-5': 'Sprint 5', 'sprint-6': 'Sprint 6', 'sprint-7': 'Sprint 7' }[id]);
+document.getElementById('journeys').innerHTML = J.map(j => `
+<section class="sec" id="${j.id}" data-title="${short(j.id)}">
+  <div class="wrap">
+    <div class="bento">
+      <div class="t ${j.moments.length ? 'w2' : 'full'} head">
+        <h2>${esc(j.title)}</h2>
+        <span class="placard">${j.dates}</span>
+        ${j.todo ? `<div class="ph push"><span><b>Sprint 7 journey</b><br>to be written</span></div>` : `<p class="line push">${esc(j.line)}</p>`}
+        ${j.story.length ? `<details class="more"><summary>Read the full journey</summary>${j.story.map(p => `<p>${esc(p)}</p>`).join('')}${j.summary ? `<p><strong>Summary.</strong> ${esc(j.summary)}</p>` : ''}</details>` : ''}
+      </div>
+      ${j.moments.map((m, i) => `
+      <article class="t mo${i === j.moments.length - 1 ? lastSpan(j.moments.length) : ''}">
+        <div class="pic"><img class="zoom" loading="lazy" src="img/j/${j.pre}_${m.img[0]}.jpg" alt="${esc(m.t)}"></div>
+        <div class="body">
+          <h3>${esc(m.t)}</h3>
+          <span class="d">${m.d}</span>
+          <details class="more"><summary>More</summary><ul>${m.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+            ${m.img.length > 1 ? `<div class="more-pics">${m.img.slice(1).map(f => `<img class="zoom" loading="lazy" src="img/j/${j.pre}_${f}.jpg" alt="${esc(m.t)}">`).join('')}</div>` : ''}
+            <div class="chips">${m.tags.split(', ').map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+          </details>
+        </div>
+      </article>`).join('')}
+    </div>
+  </div>
+</section>`).join('');
+</script>
+<script src="site.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My project · Helios</title>
+<meta name="description" content="Helios: an AI trained from scratch and the voice device it drives.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+  .case { min-height: 30rem; }
+  .case .art { left: 50%; bottom: var(--space-4); transform: translateX(-50%); width: min(70%, 22rem); }
+  .step h3 { font-size: var(--text-lg); }
+  .shot img { border-radius: var(--radius-plate); border: var(--border-hair); }
+  .now { border-color: var(--color-amber); }
+</style>
+</head>
+<body data-page="project">
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>Ask it out loud. Get a real answer.</h1>
+    <p class="lede">An AI I trained from scratch, inside a voice device I designed and printed.</p>
+  </div>
+</section>
+
+<section class="sec" id="overview" data-title="Overview">
+  <div class="wrap">
+    <div class="bento">
+      <div class="t big case glow">
+        <h2>Case v7.4.7</h2>
+        <span class="placard">The device</span>
+        <p>Printed and built Dec 3.</p>
+        <img class="art" src="img/case/case_front.png" alt="The final Helios case, version 7.4.7">
+      </div>
+      <div class="t"><span class="num">8.28B</span><p class="push">parameters</p><span class="source">Model configuration</span></div>
+      <div class="t"><span class="num">15.3B</span><p class="push">tokens of training text</p><span class="source">Training run log</span></div>
+      <div class="t"><span class="num">66<small>days</small></span><p class="push">of training, Aug 18 to Oct 23</p><span class="source">Training run log</span></div>
+      <div class="t"><span class="num">0</span><p class="push">borrowed models. Every part is mine.</p><span class="source">Trained from random weights</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" data-title="How it works">
+  <div class="wrap">
+    <div class="sh"><h2>How it works</h2><p class="lede">One question, two machines.</p></div>
+    <div class="bento">
+      <div class="t step"><h3>You ask</h3><span class="placard">On the device</span><p>"Hey Helios" wakes it and it writes down your question.</p></div>
+      <div class="t step"><h3>It looks it up</h3><span class="placard">On the DGX Spark</span><p>Weather, news and facts come from live sources.</p></div>
+      <div class="t step"><h3>Helios answers</h3><span class="placard">On the DGX Spark</span><p>My model reads what was found and writes the reply.</p></div>
+      <div class="t step"><h3>It speaks</h3><span class="placard">On the device</span><p>The answer is said out loud and shown on screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="device" data-title="The device">
+  <div class="wrap">
+    <div class="sh"><h2>The device</h2><p class="lede">Everything fits in one small box.</p></div>
+    <div class="bento">
+      <div class="t img w2 h2"><img class="zoom contain" src="img/case/case_side.png" alt="The final case from the side, with the sun on its wall"><span class="cap">The sun on each side is printed into the shell.</span></div>
+      <div class="t"><h3>155 × 126 × 85 mm</h3><span class="placard">Case</span><p class="push">Designed in Autodesk Fusion</p></div>
+      <div class="t"><h3>Raspberry Pi 4</h3><span class="placard">Computer</span><p class="push">Runs the voice</p></div>
+      <div class="t"><h3>5-inch touchscreen</h3><span class="placard">Screen</span><p class="push">800 × 480</p></div>
+      <div class="t"><h3>ReSpeaker Lite</h3><span class="placard">Ears and voice</span><p class="push">plus a 3 W speaker</p></div>
+      <div class="t shot"><span class="placard">Listening</span><img class="zoom push" src="img/screen_listening.png" alt="The screen while Helios listens: the sun pulses with your voice and your words appear as you say them"></div>
+      <div class="t shot"><span class="placard">Thinking</span><img class="zoom push" src="img/screen_thinking.png" alt="The screen while Helios thinks: two of the twelve experts light up beside each step, heard, checking, writing"></div>
+      <div class="t shot"><span class="placard">Answering</span><img class="zoom push" src="img/screen_answer.png" alt="The screen reading an answer along as Helios speaks it, with its source underneath"></div>
+      <div class="t"><span class="placard">Real photo</span><div class="ph push"><span><b>Photo of the built case</b><br>to be added</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="model" data-title="The model">
+  <div class="wrap">
+    <div class="sh"><h2>The model</h2><p class="lede">Big to store, cheap to run.</p><p>For each word, only 2 of the 12 experts in each layer do the work.</p></div>
+    <div class="bento">
+      <div class="t"><span class="num">24</span><p class="push">layers</p><span class="source">Model configuration</span></div>
+      <div class="t"><span class="num">12</span><p class="push">experts per layer, 2 used per word</p><span class="source">Model configuration</span></div>
+      <div class="t"><span class="num">1.68B</span><p class="push">parameters active per word</p><span class="source">Model configuration</span></div>
+      <div class="t"><span class="num">50,304</span><p class="push">words and pieces in my own vocabulary</p><span class="source">Model configuration</span></div>
+      <div class="t w2 glow"><h3>Patch 6</h3><span class="placard">Answering today</span><p class="push">The sixth patch to my fine-tune, answering since Dec 2.</p></div>
+      <a class="t w2" href="research.html"><h3>The research behind it</h3><span class="placard">Why it's built this way</span><span class="go">Research →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="can" data-title="What it can do">
+  <div class="wrap">
+    <div class="sh"><h2>What it can do</h2><p class="lede">More than answer questions.</p></div>
+    <div class="bento">
+      <div class="t full"><div class="chips">
+        <span class="chip gold">Weather</span><span class="chip gold">News</span><span class="chip gold">Facts from Wikipedia</span>
+        <span class="chip">Follow-up questions</span><span class="chip">Remembers things about me</span><span class="chip">Reminders</span>
+        <span class="chip">Timers</span><span class="chip">Alarms</span><span class="chip">Music</span><span class="chip">Videos</span><span class="chip">Photos</span>
+        <span class="chip">Dates</span><span class="chip">Units</span><span class="chip">"Say that again"</span><span class="chip">Search on or off</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="now" data-title="Timeline">
+  <div class="wrap">
+    <div class="sh"><h2>Timeline</h2><p class="lede">Where it stands.</p></div>
+    <div class="bento">
+      <div class="t"><h3>Training starts</h3><span class="when">Aug 18</span></div>
+      <div class="t"><h3>Training done</h3><span class="when">Oct 23</span></div>
+      <div class="t"><h3>It learns to talk</h3><span class="when">Nov 3</span></div>
+      <div class="t"><h3>It answers on the device</h3><span class="when">Nov 11</span></div>
+      <div class="t"><h3>Patch 6 goes live</h3><span class="when">Dec 2</span></div>
+      <div class="t"><h3>Final case built</h3><span class="when">Dec 3</span></div>
+      <div class="t now glow"><h3>Presentation #3</h3><span class="when">Dec 8</span></div>
+      <a class="t" href="project/"><h3>3D tour</h3><span class="placard">See it</span><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="site.js?v=8"></script>
+</body>
+</html>

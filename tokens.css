@@ -1,0 +1,143 @@
+/* ==========================================================================
+   HELIOS TOKENS: the source of truth. Pages use these names, never raw values.
+   Colours are OKLCH-derived (hue 255 graphite neutrals, hue 72 amber) and
+   listed with their hex. Dark is the default; light is the day panel.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* ---- colour: surfaces (dark, default) ---- */
+  --color-panel: #0A0C0F;          /* oklch(15.5% .007 255) page ground, matte panel black */
+  --color-face: #101316;           /* oklch(18.5% .008 255) instrument faces, tiles */
+  --color-face-raised: #191C20;    /* oklch(22.5% .009 255) hover, selected, nested readouts */
+  --color-hairline: #272A2F;       /* oklch(28.5% .010 255) dividers, tile edges (decorative) */
+  --color-bezel: #3E4349;          /* oklch(38.0% .012 255) instrument bezels, placard frames */
+  --color-control: #646970;        /* oklch(52.0% .012 255) input and button borders (3:1+) */
+
+  /* ---- colour: ink ---- */
+  --color-scale: #F1F4F6;          /* oklch(96.5% .004 230) luminous white: headings, numerals, scales */
+  --color-text-2: #B9BEC4;         /* oklch(80% .010 255) body copy  (10.5:1 on panel) */
+  --color-text-3: #9399A0;         /* oklch(68% .012 255) captions, sources (6.8:1 on panel) */
+  --color-ink-on-light: #0A0C0F;   /* text on luminous or amber fills */
+
+  /* ---- colour: the one accent, and status lamps ---- */
+  --color-amber: #FEA91E;          /* oklch(80% .165 72) caution amber: active, changed, focus */
+  --color-amber-text: #FEA91E;     /* amber used as text (10.2:1 on panel) */
+  --color-amber-tint: #331F04;     /* oklch(26% .05 72) lamp and selection backgrounds */
+  --color-ok: #62D286;             /* oklch(78% .15 152) status lamp only: working */
+  --color-danger: #F45A51;         /* oklch(67% .19 27) status lamp and errors only */
+
+  /* ---- type ---- */
+  --font-placard: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* placards, readouts, display caps */
+  --font-text: 'Barlow', system-ui, sans-serif;                     /* reading */
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;            /* sources, logs, code only */
+
+  --text-2xs: 0.6875rem;  /* 11  placard micro, gauge scale numbers */
+  --text-xs: 0.75rem;     /* 12  placards */
+  --text-sm: 0.875rem;    /* 14  captions, sources, nav */
+  --text-base: 1.0625rem; /* 17  body */
+  --text-md: 1.25rem;     /* 20  lead copy */
+  --text-lg: 1.5625rem;   /* 25  h4, small readouts */
+  --text-xl: 1.9375rem;   /* 31  h3, readouts */
+  --text-2xl: 2.4375rem;  /* 39  h2 */
+  --text-3xl: 3.0625rem;  /* 49  large readouts */
+  --text-display: clamp(2.5rem, 1.4rem + 3.2vw, 4rem); /* 40 to 64  h1, condensed caps */
+
+  --leading-tight: 1;     /* display caps, readouts */
+  --leading-snug: 1.15;   /* headings */
+  --leading-body: 1.55;   /* reading */
+
+  --tracking-placard: 0.16em; /* all placard caps */
+  --tracking-display: 0.01em; /* condensed display caps */
+  --tracking-body: 0;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --measure: 66ch;        /* body line length */
+
+  /* ---- space: 4px base ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+
+  --gutter: clamp(1rem, 0.4rem + 3vw, 2.5rem);  /* page side margin: 16 to 40 */
+  --container: 80rem;                            /* 1280 */
+  --bento-gap: var(--space-4);                   /* between instruments and plates */
+  --bento-columns: 12;
+
+  /* ---- corners ---- */
+  --radius-none: 0;
+  --radius-plate: 2px;    /* tiles, plates, placards */
+  --radius-control: 2px;  /* buttons, inputs */
+  --radius-round: 50%;    /* instruments, lamps */
+
+  /* ---- borders ---- */
+  --border-hair: 1px solid var(--color-hairline);
+  --border-bezel: 1px solid var(--color-bezel);
+  --border-control: 1.5px solid var(--color-control);
+
+  /* ---- depth: neutral, offset, never a coloured glow ---- */
+  --shadow-plate: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 10px 24px -16px rgb(0 0 0 / 0.7);
+  --shadow-bezel: 0 0 0 3px var(--color-panel), 0 0 0 4px var(--color-bezel), 0 12px 28px -14px rgb(0 0 0 / 0.8);
+  --shadow-recess: inset 0 0 0 1px var(--color-bezel), inset 0 10px 20px -10px rgb(0 0 0 / 0.85); /* a window cut into a plate */
+  --bolt-inset: 7px;               /* corner bolts on grey tiles (components.css .bolts) */
+  --bolt: radial-gradient(circle, var(--color-face-raised) 0 2.6px, var(--color-bezel) 2.6px 3.9px, transparent 4.3px);
+  --shadow-pop: 0 18px 40px -18px rgb(0 0 0 / 0.75);
+
+  /* ---- focus ---- */
+  --focus-ring: 0 0 0 2px var(--color-panel), 0 0 0 4px var(--color-amber);
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* UI: fast start, soft stop */
+  --ease-settle: cubic-bezier(0.3, 1.35, 0.4, 1); /* needles: damped overshoot */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-needle: 1400ms;
+}
+
+/* ---- light mode: the day panel ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-panel: #EEF0F3;          /* oklch(95.5% .004 255) */
+  --color-face: #FBFCFD;           /* oklch(99% .002 255) */
+  --color-face-raised: #E6E8EB;    /* oklch(93% .005 255) */
+  --color-hairline: #D4D8DC;       /* oklch(88% .007 255) */
+  --color-bezel: #A7ABB1;          /* oklch(74% .010 255) */
+  --color-control: #767B81;        /* oklch(58% .012 255) */
+  --color-scale: #111418;          /* oklch(19% .010 255) */
+  --color-text-2: #3E4349;         /* oklch(38% .012 255) */
+  --color-text-3: #595E64;         /* oklch(48% .012 255) */
+  --color-ink-on-light: #0A0C0F;
+  --color-amber: #FEA91E;          /* same lamp colour; fills only on light */
+  --color-amber-text: #995600;     /* oklch(52% .125 65) amber as text on light (5.0:1) */
+  --color-amber-tint: #F3DAB2;     /* oklch(90% .06 80) */
+  --color-ok: #15733C;             /* oklch(49% .12 152) */
+  --color-danger: #C22826;         /* oklch(53% .19 27) */
+  --shadow-plate: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 24px -18px rgb(10 12 15 / 0.35);
+  --shadow-bezel: 0 0 0 3px var(--color-panel), 0 0 0 4px var(--color-bezel), 0 12px 28px -16px rgb(10 12 15 / 0.3);
+  --shadow-recess: inset 0 0 0 1px var(--color-bezel), inset 0 10px 20px -12px rgb(10 12 15 / 0.3);
+  --shadow-pop: 0 18px 40px -20px rgb(10 12 15 / 0.35);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --color-panel: #EEF0F3; --color-face: #FBFCFD; --color-face-raised: #E6E8EB;
+    --color-hairline: #D4D8DC; --color-bezel: #A7ABB1; --color-control: #767B81;
+    --color-scale: #111418; --color-text-2: #3E4349; --color-text-3: #595E64;
+    --color-amber-text: #995600; --color-amber-tint: #F3DAB2; --color-ok: #15733C; --color-danger: #C22826;
+    --shadow-plate: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 24px -18px rgb(10 12 15 / 0.35);
+    --shadow-bezel: 0 0 0 3px var(--color-panel), 0 0 0 4px var(--color-bezel), 0 12px 28px -16px rgb(10 12 15 / 0.3);
+    --shadow-recess: inset 0 0 0 1px var(--color-bezel), inset 0 10px 20px -12px rgb(10 12 15 / 0.3);
+    --shadow-pop: 0 18px 40px -20px rgb(10 12 15 / 0.35);
+  }
+}

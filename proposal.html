@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposal · Helios</title>
+<meta name="description" content="Asher Greer's capstone proposal for Helios.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+  .doc h2 { font-size: var(--text-2xl); text-transform: uppercase; letter-spacing: var(--tracking-display); }
+  .doc p { max-width: 68ch; color: var(--color-text-2); line-height: 1.65; }
+  .doc p + p { margin-top: var(--space-3); }
+  .qs ol { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding-left: 1.2em; }
+  .qs li { color: var(--color-scale); font-weight: var(--weight-medium); }
+  .qs li::marker { color: var(--color-scale); font-family: var(--font-mono); }
+  .vs { display: grid; gap: var(--space-1); margin-top: auto; }
+  .vs div { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+  .vs span:first-child { color: var(--color-text-3); }
+  .vs b { color: var(--color-scale); font-weight: var(--weight-medium); text-align: right; }
+  .vs .then { color: var(--color-text-2); text-decoration: line-through; text-decoration-color: var(--color-text-3); }
+</style>
+</head>
+<body data-page="proposal">
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>The plan I started from.</h1>
+  </div>
+</section>
+
+<section class="sec" id="proposal" data-title="My proposal">
+  <div class="wrap">
+    <div class="bento">
+      <article class="t w3 doc">
+        <h2>Capstone proposal</h2>
+        <span class="placard">From my application</span>
+        <p>For my capstone project, I propose building my own AI model. This is a custom large language model developed entirely from scratch. Rather than using pre-trained models or commercial APIs, I am designing and training every component of the system independently, including the tokenizer, model architecture, training pipeline, backend server, and user-facing web interface. The skills I want to build upon include Python programming, machine learning fundamentals, and software architecture. Through this project I am developing expertise in transformer-based neural networks, and learning how language models actually work at a technical level rather than just using them as tools.</p>
+        <p>The questions driving this project are: how does a language model develop coherent responses from raw text? What does it take to fine-tune a model toward a specific personality or knowledge base? And how much can a single developer accomplish in AI development without corporate/large-scale resources?</p>
+        <p>The impact I want this project to have is to demonstrate that independent AI development is possible and to contribute a working, documented example of a language model built from first principles. Technologies I am using include PyTorch, the Hugging Face Transformers and Tokenizers libraries, FastAPI for the backend API, and ngrok for deployment. The model runs on dedicated hardware with GPU acceleration. I am using Git and GitHub for version control and managing the codebase across multiple machines. Resources I still need include larger and more diverse training datasets, additional fine-tuning data to improve response coherence, and continued iteration on the model architecture to reduce hallucination. If expanded, better and faster hardware.</p>
+      </article>
+      <div class="t qs">
+        <span class="placard">The three questions</span>
+        <ol>
+          <li>How does a model get from raw text to coherent answers?</li>
+          <li>What does it take to fine-tune it toward a personality?</li>
+          <li>How far can one person get without big-company resources?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="before" data-title="Earlier work">
+  <div class="wrap">
+    <div class="sh"><h2>Earlier work</h2><p class="lede">The two projects I sent with my application.</p></div>
+    <div class="bento">
+      <div class="t w2"><h3>Tipi Raisers</h3><span class="placard">Full-stack web app</span><p>Built for a real Indigenous housing initiative: a blog, donation tracking, volunteer sign-ups and an admin panel.</p><div class="chips push"><span class="chip">Supabase</span><span class="chip">Cloud image storage</span><span class="chip">GitHub to Render</span></div></div>
+      <div class="t w2"><h3>Rooted</h3><span class="placard">SwiftUI iOS app</span><p>Daily nature activities, like "photograph 3 different trees," with a live global counter, photo journal and habit tracker.</p><div class="chips push"><span class="chip">Firebase</span><span class="chip">Keychain</span><span class="chip">Push notifications</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="changed" data-title="Plan vs. reality">
+  <div class="wrap">
+    <div class="sh"><h2>Plan vs. reality</h2><p class="lede">The goal held. The details moved.</p><p>From my design spec of Aug 3, compared with what happened.</p></div>
+    <div class="bento">
+      <div class="t"><span class="placard">Size</span><div class="vs"><div><span>Plan</span><span class="then">~8B</span></div><div><span>Built</span><b>8.28B</b></div></div></div>
+      <div class="t"><span class="placard">Training start</span><div class="vs"><div><span>Plan</span><span class="then">Oct 1</span></div><div><span>Real</span><b>Aug 18</b></div></div></div>
+      <div class="t"><span class="placard">Training text</span><div class="vs"><div><span>Plan</span><span class="then">30 to 40B tokens</span></div><div><span>Real</span><b>15.3B tokens</b></div></div></div>
+      <div class="t"><span class="placard">Learning to talk</span><div class="vs"><div><span>Plan</span><span class="then">Early Dec</span></div><div><span>Real</span><b>Nov 3</b></div></div></div>
+      <div class="t w2"><span class="placard">Facts</span><div class="vs"><div><span>Plan</span><span class="then">From the model's memory</span></div><div><span>Real</span><b>Looked up live before it answers</b></div></div></div>
+      <div class="t w2"><span class="placard">Device</span><div class="vs"><div><span>Plan</span><span class="then">A stage demo</span></div><div><span>Real</span><b>A Raspberry Pi 4 voice device, case v7.4.7</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="schedule" data-title="Schedule">
+  <div class="wrap">
+    <div class="bento">
+      <div class="t w2 sky"><h3>Gantt chart</h3><span class="placard">Schedule</span><p>Seven two-week sprints, Aug 31 to Dec 11.</p><span class="push" data-gantt></span></div>
+      <a class="t w2" href="journeys.html"><h3>Sprint journeys</h3><span class="placard">What happened</span><span class="go">Journeys →</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="site.js?v=8"></script>
+</body>
+</html>

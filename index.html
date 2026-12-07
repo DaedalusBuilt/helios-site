@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asher Greer · Helios</title>
+<meta name="description" content="Asher Greer's capstone: Helios, an 8.28-billion-parameter language model trained from scratch, and the voice device it drives.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+/* ---- home hero: the first viewport (shared with the style guide) ---- */
+.hero { padding: var(--space-5) 0 var(--space-8); border-bottom: var(--border-hair); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: start; }
+.hero-copy { display: grid; gap: var(--space-4); }
+.bay { display: grid; gap: var(--space-3); padding: var(--space-6) var(--space-6) var(--space-4);
+  background-color: var(--color-face); border: var(--border-hair); border-radius: var(--radius-plate); box-shadow: var(--shadow-plate); }
+.bay .win { display: grid; place-items: center; padding: var(--space-4) var(--space-5); background: var(--color-panel);
+  border-radius: var(--radius-plate); box-shadow: var(--shadow-recess); }
+.bay img { width: min(100%, 16.5rem); }
+.bay .placard { justify-self: start; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5);
+  padding: var(--space-6) var(--space-5); background-color: var(--color-face); border: var(--border-hair);
+  border-radius: var(--radius-plate); box-shadow: var(--shadow-plate); position: relative; }
+.panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); }
+@media (max-width: 1100px) { .hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); padding: var(--space-5) var(--space-3); } }
+
+
+  .me { flex-direction: row; align-items: center; gap: var(--space-4); }
+  .me img { width: 7rem; height: 7rem; border-radius: var(--radius-plate); object-fit: cover; flex: none; }
+  .me div { display: flex; flex-direction: column; gap: var(--space-2); }
+</style>
+</head>
+<body data-page="home">
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="t-display">An AI I trained, and the device you talk to it with.</h1>
+      <p class="t-lead">Helios is an 8.28-billion-parameter language model I designed and trained myself on one computer, plus a small voice device that listens, looks up live facts, and answers out loud.</p>
+      <div class="bay screws">
+        <div class="win"><img src="img/case/case_front.png" alt="The Helios device: a black case with HELIOS in yellow above a 5-inch screen, and a gold sun on its side"></div>
+        <span class="placard">Case v7.4.7 · built Dec 3</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="project/"><svg aria-hidden="true"><use href="#i-cube"/></svg>Open the 3D tour</a>
+        <a class="btn btn-secondary" href="journeys.html"><svg aria-hidden="true"><use href="#i-doc"/></svg>See the logs</a>
+      </div>
+    </div>
+    <div>
+      <div class="panel screws">
+        <div class="instrument">
+          <div class="dial" data-min="0" data-max="10" data-majors="2" data-value="8.28" data-active="1.68" data-display="8.28B" data-unit="1.68B ACTIVE" data-aria="Parameters: 8.28 billion, 1.68 billion active per word"></div>
+          <span class="placard">Parameters</span>
+          <span class="note">24 layers, 12 experts each</span>
+          <span class="source">Model configuration</span>
+        </div>
+        <div class="instrument">
+          <div class="dial" data-min="0" data-max="40" data-majors="10" data-value="15.3" data-band="30,40" data-band-label="PLAN" data-display="15.3B" data-unit="TOKENS" data-aria="Training text: 15.3 billion tokens; the original plan was 30 to 40 billion"></div>
+          <span class="placard">Training text</span>
+          <span class="note">mostly FineWeb-Edu; planned 30 to 40B</span>
+          <span class="source">Training run log · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu" target="_blank" rel="noopener">FineWeb-Edu dataset</a></span>
+        </div>
+        <div class="instrument">
+          <div class="dial" data-face="clock" data-min="0" data-max="70" data-majors="10" data-value="66" data-display="66" data-unit="DAYS" data-aria="Training time: 66 days"></div>
+          <span class="placard">Training</span>
+          <span class="note">Aug 18 to Oct 23</span>
+          <span class="source">Training run log</span>
+        </div>
+        <div class="instrument">
+          <div class="dial" data-face="drum" data-fmt="k" data-value="50304" data-display="50,304" data-unit="TOKENS" data-aria="Vocabulary: 50,304 tokens"></div>
+          <span class="placard">Vocabulary</span>
+          <span class="note">my own tokenizer</span>
+          <span class="source">My tokenizer</span>
+        </div>
+        <div class="instrument">
+          <div class="dial" data-min="0" data-max="3000" data-majors="500" data-value="2874" data-ghost="1712" data-display="2,874" data-unit="TOK / S" data-aria="Training speed: 2,874 tokens a second, up from 1,712"></div>
+          <span class="placard">Speed</span>
+          <span class="note">from 1,712 after tuning</span>
+          <span class="source">My speed tests on the DGX Spark</span>
+        </div>
+        <div class="instrument">
+          <div class="dial" data-face="trend" data-min="1.5" data-max="3.5" data-majors="0.5" data-value="1.90" data-points="1750,3.148 3750,2.813 5750,2.628 7750,2.542 9750,2.488 11750,2.420 13750,2.405 15750,2.337 17750,2.301 19750,2.275 21750,2.250 23750,2.219 25750,2.191 27750,2.166 29750,2.142 31750,2.131 33750,2.096 35750,2.073 37750,2.071 39750,2.045 41750,2.023 43750,2.001 45750,1.981 47750,1.951 49750,1.950 51750,1.951 53750,1.958 55750,1.924 57750,1.910 58250,1.897" data-display="1.90" data-unit="TRAIN LOSS" data-aria="Training loss: 1.90 at the end, from 3.15"></div>
+          <span class="placard">Loss</span>
+          <span class="note">from 3.15 at step 1,750</span>
+          <span class="source">Training loss, 114 checkpoints</span>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <span class="lamp lamp-caution"><i></i>Patch 6 answering since Dec 2</span>
+        <span class="t-caption">Dashed marks show where a number started. The hatched band is the original plan.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="The pages">
+  <div class="wrap">
+    <div class="bento">
+      <a class="t w2" href="project.html"><h2>My project</h2><p>What Helios is, how a question travels, and what it can do.</p><span class="go">See the project<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="t w2 me" href="about.html"><img src="img/asher.jpg" alt="" width="200" height="200"><div><h2>Asher Greer</h2><span class="go">About me<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="t w3" href="project/"><h2>3D tour</h2><p>Every case I made, the device taken apart, then a trip inside the model.</p><span class="go">Open the tour<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="t" href="proposal.html"><h3>Proposal</h3><p>My application for Dawson's capstone program.</p><span class="go">Read<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="t" href="journeys.html"><h3>Journeys</h3><p>Every sprint, moment by moment. Documented by Unrulr.</p><span class="go">Read<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="t" href="reflections.html"><h3>Reflections</h3><p>What worked and what I changed.</p><span class="go">Read<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="t" href="research.html"><h3>Research</h3><p>The papers behind each choice.</p><span class="go">Read<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <div class="t"><h3>Schedule</h3><p>Seven two-week sprints, Aug 31 to Dec 11.</p><span class="push" data-gantt></span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="instruments.js?v=8"></script>
+<script src="site.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research · Helios</title>
+<meta name="description" content="The research behind Helios: model design, training speed, live search, benchmarks, the case and the risk plan, with links to the papers.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+  .say { color: var(--color-scale); }
+  .find h3 { font-size: var(--text-lg); line-height: 1.2; font-family: var(--font-text); }
+  .rung { display: grid; grid-template-columns: 4rem 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-hair); font-size: var(--text-sm); }
+  .rung:last-child { border: 0; }
+  .rung b { font: var(--weight-semibold) var(--text-xs)/1.8 var(--font-placard); letter-spacing: var(--tracking-placard); text-transform: uppercase; color: var(--color-scale); }
+</style>
+</head>
+<body data-page="research">
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>The questions behind every choice.</h1>
+    <p class="lede">What I read, what I measured, and the sources, if you want to go deeper.</p>
+  </div>
+</section>
+
+<section class="sec" id="model" data-title="Model design">
+  <div class="wrap">
+    <div class="sh"><h2>Model design</h2><p class="lede">Borrowing ideas, not weights.</p></div>
+    <div class="bento">
+      <div class="t w2 find glow"><h3>A mixture of experts gives 8.28B parameters for the training cost of about 1.68B.</h3><span class="placard">Finding</span><p class="push">Each layer has 12 experts and uses 2 per word.</p></div>
+      <div class="t img w2 h2"><img class="zoom contain" src="img/r/helios_architecture.jpg" alt="The Helios architecture: 24 blocks, each with attention and 12 experts"><span class="cap">24 blocks, each with attention and 12 experts.</span></div>
+      <div class="t find"><span class="placard">Why 8B, not 12B</span><p class="say">A fully trained small model beats a half-trained big one.</p></div>
+      <div class="t find"><span class="placard">Parts</span><div class="chips push"><span class="chip">RoPE</span><span class="chip">Grouped-query attention</span><span class="chip">RMSNorm</span><span class="chip">SwiGLU</span><span class="chip">Own BPE vocabulary</span></div></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a><span>Vaswani et al., 2017 · the transformer</span></li>
+          <li><a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener">The Sparsely-Gated Mixture-of-Experts Layer</a><span>Shazeer et al., 2017 · experts and routing</span></li>
+          <li><a href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener">Mixtral of Experts</a><span>Mistral AI, 2024 · top-2 routing in a modern model</span></li>
+          <li><a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">LLaMA</a><span>Touvron et al., 2023 · the layout Helios follows</span></li>
+          <li><a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoFormer (RoPE)</a><span>Su et al., 2021 · word order by rotation</span></li>
+          <li><a href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">GQA</a><span>Ainslie et al., 2023 · grouped-query attention</span></li>
+          <li><a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener">Root Mean Square Layer Normalization</a><span>Zhang and Sennrich, 2019 · RMSNorm</span></li>
+          <li><a href="https://arxiv.org/abs/2002.05202" target="_blank" rel="noopener">GLU Variants Improve Transformer</a><span>Shazeer, 2020 · SwiGLU</span></li>
+          <li><a href="https://arxiv.org/abs/1608.05859" target="_blank" rel="noopener">Using the Output Embedding to Improve Language Models</a><span>Press and Wolf, 2017 · weight tying</span></li>
+          <li><a href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Neural Machine Translation of Rare Words with Subword Units</a><span>Sennrich et al., 2016 · BPE tokenizers</span></li>
+          <li><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Scaling Laws for Neural Language Models</a><span>Kaplan et al., 2020</span></li>
+          <li><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Training Compute-Optimal Large Language Models</a><span>Hoffmann et al., 2022 · about 20 tokens per parameter</span></li>
+          <li><a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">nanoGPT</a><span>Karpathy · a small, readable training codebase</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="speed" data-title="Training speed">
+  <div class="wrap">
+    <div class="sh"><h2>Training speed</h2><p class="lede">1.68× faster, measured before the long run.</p></div>
+    <div class="bento">
+      <div class="t"><span class="num">13</span><p class="push">speed tricks tried</p><span class="source">My speed tests on the DGX Spark</span></div>
+      <div class="t"><span class="num">5</span><p class="push">kept</p><span class="source">My speed tests on the DGX Spark</span></div>
+      <div class="t img w2 h2"><img class="zoom contain" src="img/r/moe_optimization.jpg" alt="Training speed: what each kept technique added"><span class="cap">What each kept trick added.</span></div>
+      <div class="t w2 find"><h3>1,712 → 2,874 tokens a second.</h3><span class="placard">Result</span><p class="push">Without it, 66 days would not have been enough.</p></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention</a><span>Dao et al., 2022 · the fast attention PyTorch picks on its own</span></li>
+          <li><a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">Decoupled Weight Decay Regularization</a><span>Loshchilov and Hutter, 2017 · AdamW</span></li>
+          <li><a href="https://pytorch.org/docs/stable/generated/torch.compile.html" target="_blank" rel="noopener">torch.compile</a><span>PyTorch docs · used on attention only</span></li>
+          <li><a href="https://forums.developer.nvidia.com/t/dgx-spark-pytorch-llm-training-throughput-up-to-8x-slower-than-expected/357880" target="_blank" rel="noopener">DGX Spark training throughput thread</a><span>NVIDIA forums</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="data" data-title="Data">
+  <div class="wrap">
+    <div class="sh"><h2>Data</h2><p class="lede">Clean text to learn from, then conversations to learn to talk.</p></div>
+    <div class="bento">
+      <div class="t"><span class="num">15.3B</span><p class="push">tokens, mostly educational web pages</p><span class="source">Training run log · <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu" target="_blank" rel="noopener">FineWeb-Edu dataset</a></span></div>
+      <div class="t"><span class="num">46,568</span><p class="push">conversations for the first fine-tune</p><span class="source">My fine-tuning dataset</span></div>
+      <div class="t w2 find"><h3>A rule I give the data becomes a habit in the model.</h3><span class="placard">Lesson</span></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/2406.17557" target="_blank" rel="noopener">The FineWeb Datasets</a><span>Penedo et al., 2024 · FineWeb-Edu, the main training text</span></li>
+          <li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Training language models to follow instructions</a><span>Ouyang et al., 2022 · why fine-tuning teaches a model to answer</span></li>
+          <li><a href="https://arxiv.org/abs/1806.03822" target="_blank" rel="noopener">SQuAD 2.0</a><span>Rajpurkar et al., 2018</span></li>
+          <li><a href="https://arxiv.org/abs/1808.07042" target="_blank" rel="noopener">CoQA</a><span>Reddy et al., 2018</span></li>
+          <li><a href="https://arxiv.org/abs/2304.07327" target="_blank" rel="noopener">OpenAssistant Conversations</a><span>Köpf et al., 2023</span></li>
+          <li><a href="https://huggingface.co/datasets/databricks/databricks-dolly-15k" target="_blank" rel="noopener">Dolly 15k</a><span>Databricks, 2023</span></li>
+          <li><a href="https://arxiv.org/abs/2309.00071" target="_blank" rel="noopener">YaRN</a><span>Peng et al., 2023 · the long-memory experiment</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="search" data-title="Live search">
+  <div class="wrap">
+    <div class="sh"><h2>Live search</h2><p class="lede">Look it up, don't make it up.</p></div>
+    <div class="bento">
+      <div class="t w2 find glow"><h3>A model this size can't hold facts reliably. So Helios searches first, then answers from what it found.</h3><span class="placard">Finding</span></div>
+      <div class="t img w2 h2"><img class="zoom contain" src="img/r/bm25_ranking.jpg" alt="How BM25 picks the passage that answers the question"><span class="cap">BM25 picks the passage that answers.</span></div>
+      <div class="t"><span class="num">0.15–0.6<small>s</small></span><p class="push">per live lookup</p><span class="source">Timed lookups on the device</span></div>
+      <div class="t"><span class="num">60</span><p class="push">tests in the search code</p><span class="source">The search code's test suite</span></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation</a><span>Lewis et al., 2020 · answer from retrieved text</span></li>
+          <li><a href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener">The Probabilistic Relevance Framework: BM25 and Beyond</a><span>Robertson and Zaragoza, 2009</span></li>
+          <li><a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a><span>weather.gov · the weather source</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bench" data-title="Benchmarks">
+  <div class="wrap">
+    <div class="sh"><h2>Benchmarks</h2><p class="lede">Ahead on science and facts, behind on stories.</p><p>Scored Oct 24 against two well-known models of similar size, same questions and scoring. Out of 100.</p></div>
+    <div class="bento">
+      <div class="t w3"><div class="tw"><table>
+        <tr><th>Test</th><th class="num">Helios</th><th class="num">GPT-2 XL</th><th class="num">Pythia-1.4B</th></tr>
+        <tr><td>ARC-Easy (science)</td><td class="num hi">64.9</td><td class="num">51.7</td><td class="num">54.7</td></tr>
+        <tr><td>ARC-Challenge</td><td class="num hi">37.0</td><td class="num">28.4</td><td class="num">28.8</td></tr>
+        <tr><td>HellaSwag (everyday scenes)</td><td class="num">45.9</td><td class="num">50.9</td><td class="num hi">52.1</td></tr>
+        <tr><td>LAMBADA (story endings)</td><td class="num">35.8</td><td class="num">50.8</td><td class="num hi">60.8</td></tr>
+      </table></div><span class="source">Benchmark runs on the DGX Spark, same scoring for every model</span></div>
+      <div class="t find"><span class="placard">Why</span><p class="say">It read mostly educational pages, and no books.</p></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/1803.05457" target="_blank" rel="noopener">ARC</a><span>Clark et al., 2018</span></li>
+          <li><a href="https://arxiv.org/abs/1905.07830" target="_blank" rel="noopener">HellaSwag</a><span>Zellers et al., 2019</span></li>
+          <li><a href="https://arxiv.org/abs/1606.06031" target="_blank" rel="noopener">LAMBADA</a><span>Paperno et al., 2016</span></li>
+          <li><a href="https://arxiv.org/abs/2304.01373" target="_blank" rel="noopener">Pythia</a><span>Biderman et al., 2023 · one of the two models compared</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="voice" data-title="Voice">
+  <div class="wrap">
+    <div class="sh"><h2>Voice</h2><p class="lede">Hear, then speak.</p></div>
+    <div class="bento">
+      <div class="t"><h3>Moonshine</h3><span class="placard">Speech to text</span></div>
+      <div class="t"><h3>Piper</h3><span class="placard">Text to speech</span></div>
+      <div class="t w2 find"><h3>The Pi heard its own wake chime. Muting the chime fixed empty questions.</h3><span class="placard">Lesson</span></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://arxiv.org/abs/2410.15608" target="_blank" rel="noopener">Moonshine</a><span>Useful Sensors, 2024 · speech recognition for small devices</span></li>
+          <li><a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a><span>Rhasspy · fast local text to speech</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="case" data-title="The case">
+  <div class="wrap">
+    <div class="sh"><h2>The case</h2><p class="lede">Sound, screws and stability, worked out before printing.</p><p>The final case is v7.4.7, built Dec 3.</p></div>
+    <div class="bento">
+      <div class="t w2 find glow"><h3>A dead-end pocket in the first speaker duct cut speech at 7 kHz. A horn that widens the whole way fixed it on paper.</h3><span class="placard">Sound</span></div>
+      <div class="t img w2 h2"><img class="zoom contain" src="img/r/horn_acoustics.jpg" alt="Modelled sound in October: the old duct against the first horn design"><span class="cap">Modelled in October: the old duct vs. the first horn. The final case keeps a horn that widens the whole way.</span></div>
+      <div class="t find"><span class="placard">Stability</span><p class="say">A deeper base instead of added weights (Oct 24).</p></div>
+      <div class="t find"><span class="placard">Screws</span><p class="say">Heat-set inserts, every hole sized to the maker's table.</p></div>
+      <div class="t full src"><span class="placard">Sources</span>
+        <ul class="links-list">
+          <li><a href="https://en.wikipedia.org/wiki/Horn_loudspeaker" target="_blank" rel="noopener">Horn loudspeaker</a><span>Wikipedia · how a horn couples a speaker to the air</span></li>
+          <li><a href="https://audioxpress.com/article/Understanding-Horn-Directivity-Control" target="_blank" rel="noopener">Understanding Horn Directivity Control</a><span>audioXpress · on Don Keele's horn research</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/Acoustic_resonance" target="_blank" rel="noopener">Acoustic resonance</a><span>Wikipedia · why a closed-end pocket cancels some pitches</span></li>
+          <li><a href="https://www.mdpi.com/2076-3417/13/2/1018/htm" target="_blank" rel="noopener">Mid-high peak frequency of a microspeaker with a side-firing front chamber</a><span>Applied Sciences, 2023</span></li>
+          <li><a href="https://research.itu.edu.tr/en/publications/on-the-effect-of-the-grille-on-the-acoustic-frequency-response-of/" target="_blank" rel="noopener">On the effect of the grille on the frequency response of a tweeter</a><span>Istanbul Technical University</span></li>
+          <li><a href="https://cnckitchen.com/blog/tips-and-tricks-for-heat-set-inserts" target="_blank" rel="noopener">Tips and tricks for heat-set inserts</a><span>CNC Kitchen</span></li>
+          <li><a href="https://www.jeffgeerling.com/blog/2019/best-way-keep-your-cool-running-raspberry-pi-4/" target="_blank" rel="noopener">Keeping a Raspberry Pi 4 cool</a><span>Jeff Geerling · why the Pi needs a heatsink</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="risk" data-title="Risk plan">
+  <div class="wrap">
+    <div class="sh"><h2>Risk plan · Sep 16</h2><p class="lede">You never lose. You step down.</p></div>
+    <div class="bento">
+      <div class="t w2">
+        <div class="rung"><b>Tier 0</b><span>Helios, the device, live search</span></div>
+        <div class="rung"><b>Tier 1</b><span>Same, with search from a cache</span></div>
+        <div class="rung"><b>Tier 2</b><span>Helios on a laptop, no device</span></div>
+        <div class="rung"><b>Tier 3</b><span>The small seed model instead</span></div>
+        <div class="rung"><b>Tier 4</b><span>A recorded video</span></div>
+      </div>
+      <div class="t w2 find glow"><h3>Every failure triggers a decision I already made.</h3><span class="placard">The idea</span><p class="push">A ladder of demos, with a floor that can't fail.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="site.js?v=8"></script>
+</body>
+</html>

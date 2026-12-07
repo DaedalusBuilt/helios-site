@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About me · Helios</title>
+<meta name="description" content="About Asher Greer, the student who built Helios.">
+<link rel="stylesheet" href="fonts.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="components.css?v=8">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+  .photo { padding: 0; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; min-height: 14rem; aspect-ratio: 1; object-fit: cover; display: block; }
+  .intro h2 { font-size: var(--text-2xl); text-transform: uppercase; letter-spacing: var(--tracking-display); }
+  .intro p { font-size: var(--text-md); max-width: 40ch; }
+  .contact dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-5); margin: 0; }
+  .contact dt { font: var(--weight-semibold) var(--text-xs)/1.6 var(--font-placard); letter-spacing: var(--tracking-placard); text-transform: uppercase; color: var(--color-text-3); }
+  .contact dd { margin: 0; font-size: var(--text-md); }
+  .contact a { color: var(--color-scale); text-decoration: underline; text-decoration-color: var(--color-bezel); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .contact a:hover { color: var(--color-amber-text); text-decoration-color: currentColor; }
+  .say { color: var(--color-scale); font-size: var(--text-md); line-height: 1.45; }
+</style>
+</head>
+<body data-page="about">
+<main>
+
+<section class="phead">
+  <div class="wrap">
+    <h1>Asher Greer</h1>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="bento">
+      <div class="t photo"><img src="img/asher.jpg" alt="Asher Greer" width="200" height="200"></div>
+      <div class="t w2 intro glow">
+        <h2>Computer programmer attending Dawson School, graduating in 2028.</h2>
+        <span class="placard">Who I am</span>
+        <p class="push"></p>
+      </div>
+      <div class="t w2">
+        <span class="placard">Why Helios</span>
+        <p class="say">Most AI projects today begin with a model that a large company has already trained. I wanted to understand what happens before that point, so I built Helios with nothing borrowed: my own tokenizer, my own architecture, and 8.28 billion parameters trained from random weights on a single DGX Spark. Icarus, my first 51-million-parameter model, showed me the basics were within reach. Helios was my test of how far one person can take the idea without a company's resources, and the voice device turns that work into something you can actually talk to.</p>
+      </div>
+      <div class="t"><h3>Icarus</h3><span class="placard">Before Helios</span><p class="push">My first model, 51 million parameters, built to learn the basics and test the possibility for myself in this field.</p></div>
+      <div class="t"><span class="placard">Helios</span><span class="num">160×</span><p class="push">bigger than Icarus (51M to 8.28B)</p><span class="source">Parameter counts of both models</span></div>
+      <div class="t w2"><span class="placard">What I learned</span><div class="chips push"><span class="chip">CAD in Fusion</span><span class="chip">3D printing</span><span class="chip">Acoustics</span><span class="chip">Linux on a Raspberry Pi</span><span class="chip">Training models</span><span class="chip">Planning for failure</span></div></div>
+      <div class="t"><h3>Dawson School</h3><span class="placard">School</span><p class="push">Technology Capstone, 2026</p></div>
+      <div class="t"><span class="placard">Tools</span><p class="say">Python, PyTorch, Autodesk Fusion, Raspberry Pi, Git</p></div>
+      <a class="t w2" href="https://github.com/DaedalusBuilt" target="_blank" rel="noopener"><h3>github.com/DaedalusBuilt</h3><span class="placard">Code</span><span class="go">Open GitHub ↗</span></a>
+      <div class="t w2 contact"><span class="placard">Contact</span>
+        <dl class="push">
+          <dt>Phone</dt><dd><a href="tel:+13039991960">(303) 999-1960</a></dd>
+          <dt>Email</dt><dd><a href="mailto:asher@ashergreer.com">asher@ashergreer.com</a></dd>
+          <dt>School email</dt><dd><a href="mailto:asgreer@dawsonstudents.org">asgreer@dawsonstudents.org</a></dd>
+        </dl></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="site.js?v=8"></script>
+</body>
+</html>

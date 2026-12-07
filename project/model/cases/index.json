@@ -1,0 +1,182 @@
+[
+ {
+  "v": "v1",
+  "file": "v1.bin",
+  "date": "Oct 26",
+  "note": "First print",
+  "bytes": 146304,
+  "size": [
+   135.9,
+   109.8,
+   85.1
+  ]
+ },
+ {
+  "v": "v2",
+  "file": "v2.bin",
+  "date": "Oct 27",
+  "note": "No chin, speaker fires down",
+  "bytes": 150732,
+  "size": [
+   135.9,
+   102.1,
+   65.6
+  ]
+ },
+ {
+  "v": "v3",
+  "file": "v3.bin",
+  "date": "Oct 29",
+  "note": "Low plinth, steel weight",
+  "bytes": 242296,
+  "size": [
+   135.9,
+   117.8,
+   86.5
+  ]
+ },
+ {
+  "v": "v4",
+  "file": "v4.bin",
+  "date": "Nov 10",
+  "note": "Speaker clamped, cord clips",
+  "bytes": 164140,
+  "size": [
+   135.9,
+   109.8,
+   86.9
+  ]
+ },
+ {
+  "v": "v5",
+  "file": "v5.bin",
+  "date": "Nov 10",
+  "note": "30 mm clear for every cord",
+  "bytes": 348580,
+  "size": [
+   165.9,
+   129.1,
+   85.1
+  ]
+ },
+ {
+  "v": "v6",
+  "file": "v6.bin",
+  "date": "Nov 11",
+  "note": "Trimmed to 20 mm per cord",
+  "bytes": 255596,
+  "size": [
+   147.9,
+   119.5,
+   85.1
+  ]
+ },
+ {
+  "v": "v7",
+  "file": "v7.bin",
+  "date": "Nov 11",
+  "note": "Sun printed into the shell",
+  "bytes": 441752,
+  "size": [
+   147.9,
+   119.5,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4",
+  "file": "v7_4.bin",
+  "date": "Nov 12",
+  "note": "7 mm wider and taller",
+  "bytes": 434512,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.1",
+  "file": "v7_4_1.bin",
+  "date": "Nov 12",
+  "note": "HELIOS on the front, Futura",
+  "bytes": 353472,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.2",
+  "file": "v7_4_2.bin",
+  "date": "Nov 12",
+  "note": "Copperplate, the pick",
+  "bytes": 388568,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.3",
+  "file": "v7_4_3.bin",
+  "date": "Nov 12",
+  "note": "Arial Rounded",
+  "bytes": 394620,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.4",
+  "file": "v7_4_4.bin",
+  "date": "Nov 15",
+  "note": "Holes for ruthex inserts",
+  "bytes": 388568,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.5",
+  "file": "v7_4_5.bin",
+  "date": "Dec 1",
+  "note": "Speaker mount redrawn",
+  "bytes": 387200,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.6",
+  "file": "v7_4_6.bin",
+  "date": "Dec 1",
+  "note": "Insert lead-ins, 67% grille",
+  "bytes": 389504,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ },
+ {
+  "v": "v7.4.7",
+  "file": "v7_4_7.bin",
+  "date": "Dec 2",
+  "note": "Final. Built Dec 3",
+  "bytes": 228544,
+  "size": [
+   154.9,
+   126.2,
+   85.1
+  ]
+ }
+]
